@@ -1032,6 +1032,7 @@ const SESSION = {
      "paras": [
       "The cart tracks lead you to a rocky rise where a timbered mine mouth gapes in the hillside. A painted board over the entrance reads SCM, and the ore heaped in the carts outside is copper, green-streaked and dull red in the daylight.",
       "Near the mouth, four saddled horses stand tied to a hitching rail, one rig for each man of the crew. Minecarts sit on the rails, heaped full of copper ore. Beside them rests a heavy iron-banded chest, its lid shut and a padlock hanging from the hasp.",
+      "In front of the mine mouth lies a pack of dead wild lions. Five tawny bodies sprawl across the packed dirt, stiff and dust-caked, flies buzzing over dark stains. Some are torn by rifle fire; one is blackened and split as if by a blast. The horses at the hitching rail stand stiff-legged and wide-eyed, ears flat, shying whenever the wind shifts toward the carcasses.",
       "From deep inside the mine comes singing. Four men's voices, rough and off-key, stomp and bellow a gravelly chorus that rolls up the shaft and out into the open air. Tom Waits' \"Underground\". Every so often the refrain comes back, \"underground,\" and the rock seems to hum with it."
      ]
     },
@@ -1040,7 +1041,20 @@ const SESSION = {
      "bullets": [
       "Four saddled horses, one each for Silas, Jeb, Dutch and Amos, tied near the mouth of the copper mine.",
       "Minecarts full of copper ore sit on the rails outside the entrance.",
-      "A locked chest holds 8 Potions of Healing (2d4+2 HP each). The padlock is DC 15 to pick with thieves' tools (Vafur has them), or DC 17 Strength (Athletics) to force. Silas Brannock carries the key on a ring at his belt."
+      "A locked chest holds 8 Potions of Healing (2d4+2 HP each). The padlock is DC 15 to pick with thieves' tools (Vafur has them), or DC 17 Strength (Athletics) to force. Silas Brannock carries the key on a ring at his belt.",
+      "The horses are skittish around the lion carcasses: ears flat, stamping, pulling at their ties. Handling or calming one takes a DC 12 Wisdom (Animal Handling) check."
+     ]
+    },
+    {
+     "title": "DM notes: the dead lions",
+     "bullets": [
+      "Why they're there: a pack of wild lions came down on the horses tied at the mine mouth. The SCM crew shot and blasted them. The rifle wounds match Jeb Harlan's rifle, and the scorch marks and blast damage match Dutch Kessler's dynamite.",
+      "Clue check: DC 12 Wisdom (Medicine) or Wisdom (Survival) to examine the carcasses. Success reveals rifle bullet wounds and dynamite scorching, and that the lions died within the last day or so, coming from the direction of the hills.",
+      {
+       "text": "Foreshadowing: on a success, add that the lions look gaunt and panicked, as if something drove them out of the hills. That something is the Bloomhound, whose Metal Hunger would have drawn it toward the mine and its metal.",
+       "optional": true
+      },
+      "The skittish horses can spook or bolt if the fight turns loud, especially if Dutch's dynamite goes off nearby."
      ]
     },
     {
@@ -1250,6 +1264,13 @@ const SESSION = {
        "name": "Four saddled horses",
        "qty": 4,
        "text": "Tied near the mine mouth, one per miner, each with an SCM company brand. Usable as escape mounts; one can finally be Bram's."
+      },
+      {
+       "id": "lion-pelts",
+       "name": "Lion pelts",
+       "optional": true,
+       "qty": 5,
+       "text": "The pack's pelts can be skinned with a DC 12 Wisdom (Survival) check and sold modestly in town. Damaged pelts (blast-scorched) fetch less."
       }
      ]
     }
