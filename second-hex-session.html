@@ -83,7 +83,7 @@ kbd{font:11px monospace;background:#120c08;border:1px solid var(--line);border-r
 .bar{position:relative;height:16px;background:#120c08;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:6px 0}
 .bar .fill{height:100%;background:linear-gradient(#80b563,#5c8e43);transition:width .25s}.bar.bloodied .fill{background:linear-gradient(#e4ae3c,#b97f19)}.bar.down .fill{background:var(--blood)}
 .bar .half{position:absolute;left:50%;top:0;bottom:0;width:1px;background:#fff6}
-.hpctl{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.hpctl .amt{width:78px}
+.hpctl{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.hpctl .amt{width:96px}
 .sect{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
 .sect h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--brass)}
 .cond{display:flex;gap:5px;flex-wrap:wrap}
@@ -537,74 +537,120 @@ const SESSION = {
   }
  ],
  "creatures": {
-  "miner": {
-   "id": "miner",
-   "name": "SCM Miner",
-   "type": "Medium humanoid (human), homebrew",
-   "cr": "1/8",
-   "xp": 25,
-   "ac": 12,
-   "acNote": "thick leather apron",
-   "hp": 13,
-   "hpDice": "2d8+4",
+  "silas": {
+   "id": "silas",
+   "name": "Silas Brannock, Foreman",
+   "type": "Medium humanoid (human), SCM foreman, homebrew",
+   "cr": "2",
+   "xp": 450,
+   "ac": 15,
+   "acNote": "reinforced leathers",
+   "hp": 45,
+   "hpDice": "6d8+18",
    "speed": "30 ft.",
    "abilities": {
-    "STR": 14,
-    "DEX": 11,
-    "CON": 14,
-    "INT": 9,
-    "WIS": 10,
-    "CHA": 9
+    "STR": 16,
+    "DEX": 13,
+    "CON": 16,
+    "INT": 12,
+    "WIS": 13,
+    "CHA": 15
    },
-   "skills": "Athletics +4",
-   "senses": "Carries a lantern; no darkvision.",
-   "art": "miner",
-   "thumb": "miner_thumb",
+   "skills": "Intimidation +4",
+   "art": "foreman",
+   "thumb": "foreman_thumb",
+   "blurb": "Green helmet, brass carbide lamp, glasses. Calm and company-loyal, and he does his sums out loud.",
    "traits": [
     {
-     "name": "Hard Labor",
-     "text": "Advantage on checks and saves against being shoved or knocked prone."
+     "name": "Morale Leader",
+     "text": "When Silas drops, or two of the four are down, each named survivor makes a DC 10 Wis save or surrenders or flees. Use the Morale panel below."
+    },
+    {
+     "name": "Company Orders (reaction, once per round)",
+     "text": "When an ally Silas can see starts its turn, that ally can move up to half its speed without provoking opportunity attacks."
     }
    ],
    "actions": [
     {
+     "name": "Multiattack",
+     "text": "One pickaxe attack and one revolver attack."
+    },
+    {
      "name": "Pickaxe",
-     "text": "+4 to hit, 1d8+2 piercing."
+     "text": "+5 to hit, 1d8+3 piercing."
+    },
+    {
+     "name": "Revolver",
+     "text": "+3 to hit, range 30/90, 2d6+1 piercing. Holds 6 shots."
+    },
+    {
+     "name": "Whistle (bonus action)",
+     "text": "One ally within 30 ft. uses its reaction to move half its speed and make one attack."
     }
    ],
-   "resources": []
+   "resources": [
+    {
+     "id": "ammo",
+     "name": "Revolver shots",
+     "max": 6,
+     "reload": true
+    },
+    {
+     "id": "orders",
+     "name": "Company Orders (this round)",
+     "kind": "legendary",
+     "max": 1
+    }
+   ],
+   "dmNotesByVariant": {
+    "A": [
+     "Prairie: stays behind the mule carts, calling ranges and tallying the party's damage out loud. Uses Company Orders to move Jeb to better cover."
+    ],
+    "B": [
+     "Mine: keeps to the lit tunnel junction and sends the others forward with Whistle and Company Orders. Carries his ledger."
+    ]
+   },
+   "dmNotes": [
+    "Personal item: his SCM ledger (see loot)."
+   ]
   },
-  "gunhand": {
-   "id": "gunhand",
-   "name": "SCM Gunhand",
-   "type": "Medium humanoid (human), homebrew",
-   "cr": "1/4",
-   "xp": 50,
-   "ac": 13,
+  "jeb": {
+   "id": "jeb",
+   "name": "Jeb Harlan, Gunhand",
+   "type": "Medium humanoid (human), SCM gunhand, homebrew",
+   "cr": "1",
+   "xp": 200,
+   "ac": 14,
    "acNote": "studded leather",
-   "hp": 16,
-   "hpDice": "3d8+3",
+   "hp": 30,
+   "hpDice": "4d8+12",
    "speed": "30 ft.",
    "abilities": {
-    "STR": 10,
-    "DEX": 14,
-    "CON": 12,
+    "STR": 11,
+    "DEX": 16,
+    "CON": 14,
     "INT": 10,
-    "WIS": 11,
-    "CHA": 10
+    "WIS": 13,
+    "CHA": 9
    },
-   "skills": "Perception +2",
+   "skills": "Perception +3",
    "art": "gunhand",
    "thumb": "gunhand_thumb",
-   "traits": [],
+   "blurb": "Bearded, yellow hard hat. An ex-cavalry sharpshooter, and terse.",
+   "traits": [
+    {
+     "name": "Steady Aim (bonus action)",
+     "text": "Jeb gives up all movement this turn. His next rifle attack before the end of the turn has advantage."
+    }
+   ],
    "actions": [
     {
      "name": "Rifle",
-     "text": "+4 to hit, range 80/240, 1d10+2 piercing. Holds 5 shots; reloading takes its action."
+     "text": "+5 to hit, range 80/240, 1d10+3 piercing. Holds 5 shots; reloading takes his action."
     },
     {
      "name": "Pick Hammer",
-     "text": "+2 to hit, 1d6 bludgeoning."
+     "text": "+2 to hit, 1d6+1 bludgeoning."
     },
     {
      "name": "Hunker Down (bonus action)",
@@ -618,44 +664,69 @@ const SESSION = {
      "max": 5,
      "reload": true
     }
+   ],
+   "dmNotesByVariant": {
+    "A": [
+     "Prairie: opens fire from the tall grass, using Steady Aim when he has a clear lane."
+    ],
+    "B": [
+     "Mine: shoots from behind an ore cart and uses Hunker Down between shots."
+    ]
+   },
+   "dmNotes": [
+    "Personal item: his cavalry cartridge case."
    ]
   },
-  "powder": {
-   "id": "powder",
-   "name": "SCM Powder Monkey",
-   "type": "Medium humanoid (human), homebrew",
-   "cr": "1/2",
-   "xp": 100,
-   "ac": 12,
-   "hp": 19,
-   "hpDice": "3d8+6",
+  "dutch": {
+   "id": "dutch",
+   "name": "\"Dutch\" Kessler, Powder Monkey",
+   "type": "Medium humanoid (human), SCM powder monkey, homebrew",
+   "cr": "1",
+   "xp": 200,
+   "ac": 13,
+   "acNote": "leather",
+   "hp": 30,
+   "hpDice": "4d8+12",
    "speed": "30 ft.",
    "abilities": {
-    "STR": 10,
+    "STR": 11,
     "DEX": 15,
     "CON": 14,
     "INT": 11,
     "WIS": 10,
-    "CHA": 8
+    "CHA": 10
    },
    "art": "powder",
    "thumb": "powder_thumb",
+   "blurb": "Grimy, safety glasses, headlamp. Grinning, missing two fingers, and loves the blast.",
    "traits": [
     {
      "name": "Short Fuse",
-     "text": "If it drops to 0 HP while it still has sticks, roll a d6. On a 1, its remaining sticks go off where it falls."
+     "text": "If he drops to 0 HP while he still has sticks, roll a d6. On a 1, his remaining sticks go off where he falls."
+    },
+    {
+     "name": "Lit and Ready (bonus action)",
+     "text": "Dutch lights a stick. Until the end of his next turn, his Dynamite deals an extra 1d6 fire damage."
     }
    ],
    "actions": [
     {
      "name": "Dynamite (3 sticks)",
-     "text": "Thrown, 20/60 ft., 10 ft. radius. DC 12 Dex save; on a failure 2d6 fire plus 1d6 bludgeoning, half on a success."
+     "text": "Thrown, 20/60 ft., 10 ft. radius. DC 12 Dex save; on a failure 3d6 fire plus 1d6 bludgeoning, half on a success."
     },
     {
-     "name": "Mine cave-in",
-     "text": "A blast against a wall or ceiling can trigger a cave-in. Everyone in a 10 ft. square makes a DC 12 Dex save or takes 2d6 bludgeoning and is restrained (escape with a DC 12 Athletics check)."
+     "name": "Pick Hammer",
+     "text": "+2 to hit, 1d6 bludgeoning."
     }
    ],
+   "actionsByVariant": {
+    "B": [
+     {
+      "name": "Mine cave-in",
+      "text": "A blast against a wall or ceiling can trigger a cave-in. Everyone in a 10 ft. square makes a DC 12 Dex save or takes 2d6 bludgeoning and is restrained (escape with a DC 12 Athletics check)."
+     }
+    ]
+   },
    "resources": [
     {
      "id": "dynamite",
@@ -665,60 +736,75 @@ const SESSION = {
    ],
    "tools": [
     "shortFuse"
+   ],
+   "dmNotesByVariant": {
+    "A": [
+     "Prairie: lobs dynamite into clumps of the party from behind the carts. No cave-in rules in the open prairie."
+    ],
+    "B": [
+     "Mine: uses the tunnel walls. A blast against a wall or ceiling can cause a cave-in."
+    ]
+   },
+   "dmNotes": [
+    "Personal item: a tin of spare fuses."
    ]
   },
-  "foreman": {
-   "id": "foreman",
-   "name": "SCM Foreman",
-   "type": "Medium humanoid (human), homebrew",
-   "cr": "1",
-   "xp": 200,
-   "ac": 14,
-   "hp": 33,
-   "hpDice": "6d8+6",
+  "amos": {
+   "id": "amos",
+   "name": "Old Amos Pike, Miner",
+   "type": "Medium humanoid (human), SCM miner, homebrew",
+   "cr": "1/2",
+   "xp": 100,
+   "ac": 13,
+   "acNote": "thick leather apron",
+   "hp": 26,
+   "hpDice": "4d8+8",
    "speed": "30 ft.",
    "abilities": {
     "STR": 15,
-    "DEX": 13,
-    "CON": 12,
-    "INT": 11,
-    "WIS": 12,
-    "CHA": 14
+    "DEX": 10,
+    "CON": 14,
+    "INT": 9,
+    "WIS": 8,
+    "CHA": 9
    },
-   "skills": "Intimidation +4",
-   "art": "foreman",
-   "thumb": "foreman_thumb",
+   "skills": "Athletics +4",
+   "senses": "Carries a lantern; no darkvision.",
+   "art": "miner",
+   "thumb": "miner_thumb",
+   "blurb": "Flat cap, swinging a pickaxe. Thirty years underground, doesn't want this fight, and the most likely to surrender or talk. (Low Wisdom: most likely to fail the morale save.)",
    "traits": [
     {
-     "name": "Morale",
-     "text": "When the foreman drops, or half the crew is down, every remaining miner makes a DC 10 Wis save or surrenders or flees. Use the Morale panel below."
+     "name": "Hard Labor",
+     "text": "Advantage on checks and saves against being shoved or knocked prone."
+    },
+    {
+     "name": "Old Hand",
+     "text": "He knows the ground: difficult terrain doesn't slow him, and he has advantage on checks to shove a creature off a ledge or into a cart."
     }
    ],
    "actions": [
     {
-     "name": "Multiattack",
-     "text": "One pickaxe attack and one revolver attack."
-    },
-    {
      "name": "Pickaxe",
-     "text": "+4 to hit, 1d8+2 piercing."
+     "text": "+4 to hit, 1d10+2 piercing."
     },
     {
-     "name": "Revolver",
-     "text": "+3 to hit, range 30/90, 2d6+1 piercing. Holds 6 shots."
-    },
-    {
-     "name": "Whistle (bonus action)",
-     "text": "One miner or gunhand within 30 ft. uses its reaction to move half its speed and make one attack."
+     "name": "Shove (instead of an attack)",
+     "text": "Contested Athletics. On a success, the target is pushed 5 ft. or knocked prone."
     }
    ],
-   "resources": [
-    {
-     "id": "ammo",
-     "name": "Revolver shots",
-     "max": 6,
-     "reload": true
-    }
+   "resources": [],
+   "dmNotesByVariant": {
+    "A": [
+     "Prairie: hangs back near the carts and swings only when pressed. First to put his pickaxe down."
+    ],
+    "B": [
+     "Mine: knows every ledge and ore cart. Uses Old Hand to shove someone into a cart rather than kill."
+    ]
+   },
+   "dmNotes": [
+    "Personal item: a family photo tintype.",
+    "If captured or surrendered, Amos is the one who talks."
    ]
   },
   "anthokyon": {
@@ -841,41 +927,45 @@ const SESSION = {
   "enc1": {
    "title": "Encounter 1: SCM ambush",
    "morale": {
-    "leader": "foreman",
+    "leader": "silas",
     "dc": 10,
     "save": "WIS",
-    "text": "When the foreman drops, or half the crew is down, every remaining miner makes a DC 10 Wis save or surrenders or flees."
+    "text": "When Silas drops, or two of the four are down, each named survivor (Jeb, Dutch, Amos) makes a DC 10 Wis save or surrenders or flees. Amos, with Wisdom 8, is the most likely to fail."
    },
    "rosters": {
     "A": [
      {
-      "creature": "foreman",
+      "creature": "silas",
       "count": 1
      },
      {
-      "creature": "gunhand",
-      "count": 2
+      "creature": "jeb",
+      "count": 1
      },
      {
-      "creature": "miner",
-      "count": 3
+      "creature": "dutch",
+      "count": 1
+     },
+     {
+      "creature": "amos",
+      "count": 1
      }
     ],
     "B": [
      {
-      "creature": "foreman",
+      "creature": "silas",
       "count": 1
      },
      {
-      "creature": "powder",
+      "creature": "jeb",
       "count": 1
      },
      {
-      "creature": "gunhand",
-      "count": 2
+      "creature": "dutch",
+      "count": 1
      },
      {
-      "creature": "miner",
+      "creature": "amos",
       "count": 1
      }
     ]
@@ -883,11 +973,11 @@ const SESSION = {
    "info": {
     "A": {
      "label": "Prairie ambush",
-     "difficulty": "Hard for 5 level-2 PCs, softened by Eepy"
+     "difficulty": "Roughly Hard for 5 level-2 PCs with Eepy"
     },
     "B": {
      "label": "In the mine",
-     "difficulty": "Also Hard; cave-ins can swing it either way"
+     "difficulty": "Cave-ins can swing it either way"
     }
    }
   },
@@ -940,8 +1030,8 @@ const SESSION = {
      "variant": "A",
      "title": "Setup: prairie ambush",
      "bullets": [
-      "The warforged missed his check-in, and his SCM crew rides out with mule carts and a couple of horses. They track the party to the ruins.",
-      "The gunhands open fire from the tall grass while the miners rush in.",
+      "The warforged missed his check-in, and his SCM crew rides out with mule carts and a couple of horses. They track the party to the ruins. The crew is four men: Silas Brannock the foreman, Jeb Harlan the gunhand, \"Dutch\" Kessler the powder monkey, and Old Amos Pike the miner.",
+      "Jeb opens fire from the tall grass while Dutch lobs dynamite and Amos hangs back near the carts. Silas directs from behind the carts, doing his sums out loud.",
       "The carts give cover, and the horses set up a mounted chase for D on Fog."
      ]
     },
@@ -950,7 +1040,7 @@ const SESSION = {
      "title": "How they found the party",
      "optional": true,
      "paras": [
-      "Suggestion: Bram's Homing Tag could be how the crew tracked him, if that fits what the tag is in your campaign."
+      "Suggestion: Bram's Homing Tag could be how Silas's crew tracked him, if that fits what the tag is in your campaign."
      ]
     },
     {
@@ -958,15 +1048,16 @@ const SESSION = {
      "title": "Setup: the mine",
      "bullets": [
       "The warforged said SCM was \"just here for the ore in the mines\" and that the party was smart not to check the iron mine. That's the hook.",
-      "The party follows cart tracks from the ruins to the mine mouth.",
-      "Inside it's dark and lit by the miners' lanterns. This is Fronx's moment for darkvision and Wild Shape scouting, and shooting out lanterns is a good trick."
+      "The party follows cart tracks from the ruins to the mine mouth, where the same four men are working: Silas, Jeb, Dutch and Amos.",
+      "Inside it's dark and lit by the miners' lanterns. This is Fronx's moment for darkvision and Wild Shape scouting, and shooting out lanterns is a good trick.",
+      "Dutch is the danger here: his dynamite against a wall or ceiling can cause a cave-in."
      ]
     },
     {
      "variant": "B",
      "title": "The twist: chained goblins",
      "paras": [
-      "Chained goblins with glassy eyes do the actual labor. This ties to the chained goblin attack in the Nov 17 session and to the Star Spawn larvae that make goblins obedient. Breaking the chains is a big moment for Fronx."
+      "Chained goblins with glassy eyes do the actual labor, watched over by Amos and Dutch. This ties to the chained goblin attack in the Nov 17 session and to the Star Spawn larvae that make goblins obedient. Breaking the chains is a big moment for Fronx."
      ]
     }
    ]
@@ -981,9 +1072,24 @@ const SESSION = {
     {
      "title": "Fight notes",
      "bullets": [
+      "Four individuals: Silas (foreman), Jeb (gunhand), Dutch (powder monkey) and Old Amos (miner). Each has his own chip, portrait and stat block.",
       "Eepy is DM-controlled and flies into a blind rage when she meets bandits.",
       "Mako's sheet shows 6 HP — check the party panel before rolling initiative.",
-      "Roll the morale check when the foreman drops or half the crew is down."
+      "Roll the morale check when Silas drops or two of the four are down. It targets the named survivors, and Amos is the most likely to surrender."
+     ]
+    },
+    {
+     "variant": "A",
+     "title": "Tactics: prairie",
+     "bullets": [
+      "Jeb fires from the tall grass and uses Steady Aim. Dutch throws dynamite into groups. Silas stays by the carts and uses Whistle and Company Orders. Amos only fights when pressed."
+     ]
+    },
+    {
+     "variant": "B",
+     "title": "Tactics: mine",
+     "bullets": [
+      "Jeb shoots from behind ore carts and uses Hunker Down. Dutch uses the tunnel walls, so watch for cave-ins. Amos uses Old Hand around ledges and carts. Silas holds the lit junction."
      ]
     }
    ]
@@ -996,10 +1102,9 @@ const SESSION = {
    "encounter": "enc1",
    "blocks": [
     {
-     "variant": "A",
-     "title": "A surrendered miner talks",
+     "title": "Amos talks",
      "paras": [
-      "A surrendered miner is a frightened day laborer. He talks about the \"boss's iron man\" and about \"the big ore\" shipping to the Southwest stone port."
+      "The surrender hinges on Old Amos Pike. He doesn't want this fight, and if he surrenders or is captured he is the one who talks. He is a frightened old miner, and he talks about the \"boss's iron man\" and about \"the big ore\" shipping to the Southwest stone port. He may mention that he and the others were waiting on a shipment of tomes."
      ]
     },
     {
@@ -1012,9 +1117,9 @@ const SESSION = {
     {
      "title": "Interrogation notes",
      "bullets": [
-      "Surviving crew are frightened laborers who surrendered or fled at the morale check.",
+      "Start with Amos. Jeb is terse and gives little; Dutch grins and jokes about the blast; Silas stays company-loyal and says nothing useful unless pressed hard.",
       "Variant A: the \"boss's iron man\" is the warforged; \"the big ore\" is headed for the Southwest stone port.",
-      "Variant B: the ledger and the cubes point at the port shipments and the mine's real purpose.",
+      "Variant B: Silas's ledger and the cubes point at the port shipments and the mine's real purpose.",
       "DM to tune what each prisoner actually knows."
      ]
     },
@@ -1023,42 +1128,57 @@ const SESSION = {
      "title": "Loot",
      "items": [
       {
+       "id": "silas-ledger",
+       "name": "Silas's ledger",
+       "optional": true,
+       "text": "Silas Brannock's ledger. It mentions collecting \"the Bloom\", which foreshadows the boss. In the mine it also lists ore shipments to the port, including a platinum shipment line that matches the father's 25 platinum."
+      },
+      {
+       "id": "silas-vial",
+       "name": "Silas's purple vial",
+       "text": "The same purple vial the father bit. A quiet sign the superiors equip their people for capture."
+      },
+      {
+       "id": "silas-waybill",
+       "name": "Copy of the SCM waybill order",
+       "optional": true,
+       "text": "Folded into Silas's ledger: an order for the tome shipment addressed to the SCM Foreman. It ties Silas to the waybill found later in the tome chest."
+      },
+      {
+       "id": "jeb-rifle",
+       "name": "Jeb's rifle",
+       "text": "With whatever ammo is left (check his rifle tracker)."
+      },
+      {
+       "id": "jeb-case",
+       "name": "Jeb's cavalry cartridge case",
+       "text": "A worn cavalry cartridge case, a keepsake from his sharpshooter days."
+      },
+      {
+       "id": "dutch-dynamite",
+       "name": "Dutch's leftover dynamite",
+       "text": "Whatever sticks Dutch didn't throw (check the dynamite tracker)."
+      },
+      {
+       "id": "dutch-fuses",
+       "name": "Dutch's tin of spare fuses",
+       "text": "A dented tin of fuses."
+      },
+      {
+       "id": "amos-tintype",
+       "name": "Amos's family photo tintype",
+       "text": "A small tintype of his family, carried in his apron pocket. A reminder that he didn't want this fight."
+      },
+      {
+       "id": "amos-pick",
+       "name": "Amos's pickaxe and lantern",
+       "text": "Standard SCM mining gear."
+      },
+      {
        "id": "a-horse",
        "name": "Spare horse",
        "variant": "A",
        "text": "One of the crew's horses is left over. It can finally be Bram's."
-      },
-      {
-       "id": "a-vial",
-       "name": "Foreman's purple vial",
-       "variant": "A",
-       "text": "The same purple vial the father bit. A quiet sign the superiors equip their people for capture."
-      },
-      {
-       "id": "a-ledger",
-       "name": "Foreman's ledger",
-       "variant": "A",
-       "optional": true,
-       "text": "Mentions collecting \"the Bloom\", which foreshadows the boss."
-      },
-      {
-       "id": "a-rifles",
-       "name": "Gunhands' rifles",
-       "variant": "A",
-       "qty": 2,
-       "text": "With whatever ammo is left (check the ammo trackers)."
-      },
-      {
-       "id": "a-gear",
-       "name": "Pickaxes and lanterns",
-       "variant": "A",
-       "text": "Standard SCM mining gear."
-      },
-      {
-       "id": "b-ledger",
-       "name": "SCM ore ledger",
-       "variant": "B",
-       "text": "Ore shipments to the port, including a platinum shipment line that matches the father's 25 platinum."
       },
       {
        "id": "b-cubes",
@@ -1066,12 +1186,6 @@ const SESSION = {
        "variant": "B",
        "optional": true,
        "text": "Like the INFO HAZARD cube. An optional reveal that they are mass-produced."
-      },
-      {
-       "id": "b-dynamite",
-       "name": "Powder Monkey's leftover dynamite",
-       "variant": "B",
-       "text": "Whatever sticks the Powder Monkey didn't throw (check the dynamite tracker)."
       }
      ]
     }
@@ -1119,14 +1233,14 @@ const SESSION = {
      "variant": "A",
      "title": "Release (prairie variant)",
      "paras": [
-      "This pays off Fog's mystery sound. The Anthokyon was under the ruins behind the carved wall. The miners came to haul it out as a \"specimen\", and the fight loosened the seal."
+      "This pays off Fog's mystery sound. The Anthokyon was under the ruins behind the carved wall. Silas's crew came to haul it out as a \"specimen\", and the fight loosened the seal."
      ]
     },
     {
      "variant": "B",
      "title": "Release (mine variant)",
      "paras": [
-      "The Powder Monkey's dynamite, or a cave-in, cracks the Bloom Seal. Before the short rest ends, the party hears scratching under the iron plate."
+      "Dutch's dynamite, or a cave-in, cracks the Bloom Seal. Before the short rest ends, the party hears scratching under the iron plate."
      ]
     }
    ]
@@ -1381,7 +1495,7 @@ sec.appendChild(row);});
 (c.tools||[]).forEach(function(t){if(t==="shortFuse"){const dyn=(c.resources||[]).find(function(r){return r.id==="dynamite"});
 sec.appendChild(h("div",{class:"res"},h("button",{class:"btn",onclick:function(){const left=dyn?dyn.max-clamp(s.used.dynamite||0,0,dyn.max):0;const v=rollDie(6);let m;if(!left)m="d6 = "+v+" \u2014 no sticks left, nothing to detonate.";else if(v===1)m="d6 = 1 \u2014 \ud83d\udca5 the remaining "+left+" stick(s) explode where it falls!";else m="d6 = "+v+" \u2014 the sticks stay put.";s.msg.fuse=m;S.log.unshift({label:"Short Fuse",text:"d6["+v+"]",total:v});save();toast("Short Fuse: "+m,v===1&&left?"bad":"");render();}},"\ud83e\udde8 Roll Short Fuse (d6)"),s.msg.fuse?h("span",{class:"msg"},s.msg.fuse):h("span",{class:"small"},"use when it drops to 0 HP with sticks left; 1 = boom")));}});
 p.appendChild(sec);}
-if(c.dmNotes&&c.dmNotes.length)p.appendChild(h("div",{class:"sect"},h("h4",null,"DM notes"),h("ul",{class:"small"},c.dmNotes.map(function(n){return h("li",null,n)}))));
+if((c.dmNotes&&c.dmNotes.length)||((c.dmNotesByVariant||{})[S.variant]||[]).length)p.appendChild(h("div",{class:"sect"},h("h4",null,"DM notes"),h("ul",{class:"small"},(c.dmNotes||[]).concat(((c.dmNotesByVariant||{})[S.variant])||[]).map(function(n){return h("li",null,typeof n==="string"?n:n)}))));
 return p;}
 function headsPanel(it,d){const c=it.c,hc=c.heads,s=d.s,thr=threshold(c);const sec=h("div",{class:"sect"},h("h4",null,"Petal heads"));
 sec.appendChild(h("div",{class:"phase "+(d.bloom?"p2":"p1")},d.bloom?"\ud83c\udf38 PHASE 2 \u2014 The Bloom Opens: AC "+hc.bloomAc+", legendary "+(hc.legendaryBase+hc.legendaryBonus)+"/round":"Phase 1 \u2014 petals closed: AC "+c.ac+", legendary "+hc.legendaryBase+"/round"));
@@ -1407,9 +1521,9 @@ sb.appendChild(h("div",{class:"sb-rule"}));
 if(c.skills)sb.appendChild(h("div",{class:"sb-line"},h("b",null,"Skills "),c.skills));
 if(c.senses)sb.appendChild(h("div",{class:"sb-line"},h("b",null,"Senses "),c.senses));
 if(c.extra)c.extra.forEach(function(x){sb.appendChild(h("div",{class:"sb-line"},h("b",null,x[0]+" "),x[1]))});
-(c.traits||[]).forEach(function(t){sb.appendChild(h("p",null,h("b",null,h("i",null,t.name+". ")),linkify(t.text,t.name)))});
+(c.traits||[]).concat(((c.traitsByVariant||{})[S.variant])||[]).forEach(function(t){sb.appendChild(h("p",null,h("b",null,h("i",null,t.name+". ")),linkify(t.text,t.name)))});
 sb.appendChild(h("div",{class:"sbh"},"Actions"));
-(c.actions||[]).forEach(function(a){sb.appendChild(h("p",null,h("b",null,h("i",null,a.name+". ")),linkify(a.text,a.name),a.dynamic==="multiattack"&&d.mult!=null?h("span",{class:"dyn"},"now: "+d.mult+" Bite"+(d.mult===1?"":"s")):null))});
+(c.actions||[]).concat(((c.actionsByVariant||{})[S.variant])||[]).forEach(function(a){sb.appendChild(h("p",null,h("b",null,h("i",null,a.name+". ")),linkify(a.text,a.name),a.dynamic==="multiattack"&&d.mult!=null?h("span",{class:"dyn"},"now: "+d.mult+" Bite"+(d.mult===1?"":"s")):null))});
 if(c.legendary){sb.appendChild(h("div",{class:"sbh"},"Legendary Actions"));sb.appendChild(h("p",null,c.legendary.text));
 c.legendary.actions.forEach(function(a){sb.appendChild(h("p",null,h("b",null,h("i",null,a.name+". ")),linkify(a.text,a.name)))});}
 return sb;}
