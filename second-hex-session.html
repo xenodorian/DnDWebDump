@@ -972,7 +972,7 @@ const SESSION = {
    },
    "info": {
     "A": {
-     "label": "Prairie ambush",
+     "label": "Ambush outside the mine mouth",
      "difficulty": "Roughly Hard for 5 level-2 PCs with Eepy"
     },
     "B": {
@@ -1020,6 +1020,64 @@ const SESSION = {
    ]
   },
   {
+   "id": "enc1-approach",
+   "title": "Approach to the mine mouth",
+   "kind": "setup",
+   "kindLabel": "Pre-fight approach",
+   "encounter": "enc1",
+   "blocks": [
+    {
+     "style": "read",
+     "title": "Read-aloud",
+     "paras": [
+      "The cart tracks lead you to a rocky rise where a timbered mine mouth gapes in the hillside. A painted board over the entrance reads SCM, and the ore heaped in the carts outside is copper, green-streaked and dull red in the daylight.",
+      "Near the mouth, four saddled horses stand tied to a hitching rail, one rig for each man of the crew. Minecarts sit on the rails, heaped full of copper ore. Beside them rests a heavy iron-banded chest, its lid shut and a padlock hanging from the hasp.",
+      "From deep inside the mine comes singing. Four men's voices, rough and off-key, stomp and bellow a gravelly chorus that rolls up the shaft and out into the open air. Tom Waits' \"Underground\". Every so often the refrain comes back, \"underground,\" and the rock seems to hum with it."
+     ]
+    },
+    {
+     "title": "DM notes: the scene",
+     "bullets": [
+      "Four saddled horses, one each for Silas, Jeb, Dutch and Amos, tied near the mouth of the copper mine.",
+      "Minecarts full of copper ore sit on the rails outside the entrance.",
+      "A locked chest holds 8 Potions of Healing (2d4+2 HP each). The padlock is DC 15 to pick with thieves' tools (Vafur has them), or DC 17 Strength (Athletics) to force. Silas Brannock carries the key on a ring at his belt."
+     ]
+    },
+    {
+     "title": "DM notes: the singing",
+     "bullets": [
+      "The four men are underground in the mine, singing Tom Waits' \"Underground\" (Swordfishtrombones, 1983). Don't read out lyrics; describe the gravelly, stomping, off-key chorus echoing up the shaft. At most, quote the single-word refrain \"underground.\"",
+      "What it means: the men are relaxed and loud, so the party can sneak up or set an ambush before the fight. DC 13 group Dexterity (Stealth) to approach or set up unseen; the singing masks some noise. If the party is noticed, or makes a loud noise, the song cuts off mid-verse, and a moment later the men come up or take positions."
+     ]
+    },
+    {
+     "title": "Hooks: horses and ore",
+     "bullets": [
+      "Horses: each wears an SCM company brand on the flank. They can serve as escape mounts, and they are a source of horses for the party; one can finally be Bram's.",
+      "Ore: the carts are full of copper ore stamped for shipment, a lead toward where SCM sends its ore, including the Southwest stone port.",
+      {
+       "text": "A tally slate by the carts lists the day's copper output in Silas's hand.",
+       "optional": true
+      }
+     ]
+    },
+    {
+     "variant": "A",
+     "title": "Variant A: fight outside the mine mouth",
+     "paras": [
+      "The men come up out of the shaft into the open ground outside the mine mouth, and the fight happens there, among the carts, the hitching rail and the tall grass at the edge of the rise."
+     ]
+    },
+    {
+     "variant": "B",
+     "title": "Variant B: fight inside the tunnels",
+     "paras": [
+      "The party follows the singing down into the tunnels, and the fight happens inside the mine."
+     ]
+    }
+   ]
+  },
+  {
    "id": "enc1-setup",
    "title": "Encounter 1 setup",
    "kind": "setup",
@@ -1028,11 +1086,11 @@ const SESSION = {
    "blocks": [
     {
      "variant": "A",
-     "title": "Setup: prairie ambush",
+     "title": "Setup: ambush outside the mine mouth",
      "bullets": [
-      "The warforged missed his check-in, and his SCM crew rides out with mule carts and a couple of horses. They track the party to the ruins. The crew is four men: Silas Brannock the foreman, Jeb Harlan the gunhand, \"Dutch\" Kessler the powder monkey, and Old Amos Pike the miner.",
-      "Jeb opens fire from the tall grass while Dutch lobs dynamite and Amos hangs back near the carts. Silas directs from behind the carts, doing his sums out loud.",
-      "The carts give cover, and the horses set up a mounted chase for D on Fog."
+      "The warforged missed his check-in, and his SCM crew of four men is at the copper mine: Silas Brannock the foreman, Jeb Harlan the gunhand, \"Dutch\" Kessler the powder monkey, and Old Amos Pike the miner. They were singing underground inside and come up to the open ground outside the mine mouth.",
+      "Once the party is noticed, Jeb opens fire from cover by the carts and the tall grass while Dutch lobs dynamite and Amos hangs back. Silas directs from behind the carts, doing his sums out loud.",
+      "The carts give cover, and the four tied horses set up a mounted chase for D on Fog."
      ]
     },
     {
@@ -1048,7 +1106,7 @@ const SESSION = {
      "title": "Setup: the mine",
      "bullets": [
       "The warforged said SCM was \"just here for the ore in the mines\" and that the party was smart not to check the iron mine. That's the hook.",
-      "The party follows cart tracks from the ruins to the mine mouth, where the same four men are working: Silas, Jeb, Dutch and Amos.",
+      "The party follows cart tracks from the ruins to the copper mine mouth, where the same four men are working underground: Silas, Jeb, Dutch and Amos.",
       "Inside it's dark and lit by the miners' lanterns. This is Fronx's moment for darkvision and Wild Shape scouting, and shooting out lanterns is a good trick.",
       "Dutch is the danger here: his dynamite against a wall or ceiling can cause a cave-in."
      ]
@@ -1080,7 +1138,7 @@ const SESSION = {
     },
     {
      "variant": "A",
-     "title": "Tactics: prairie",
+     "title": "Tactics: outside the mine mouth",
      "bullets": [
       "Jeb fires from the tall grass and uses Steady Aim. Dutch throws dynamite into groups. Silas stays by the carts and uses Whistle and Company Orders. Amos only fights when pressed."
      ]
@@ -1127,6 +1185,12 @@ const SESSION = {
      "type": "loot",
      "title": "Loot",
      "items": [
+      {
+       "id": "chest-potions",
+       "name": "Locked chest: Potions of Healing",
+       "qty": 8,
+       "text": "8 Potions of Healing (2d4+2 HP each), in the locked iron-banded chest by the minecarts. Lock: DC 15 with thieves' tools, or DC 17 Strength (Athletics) to force. Silas carries the key."
+      },
       {
        "id": "silas-ledger",
        "name": "Silas's ledger",
@@ -1175,17 +1239,17 @@ const SESSION = {
        "text": "Standard SCM mining gear."
       },
       {
-       "id": "a-horse",
-       "name": "Spare horse",
-       "variant": "A",
-       "text": "One of the crew's horses is left over. It can finally be Bram's."
-      },
-      {
        "id": "b-cubes",
        "name": "Crate of blank stone cubes",
        "variant": "B",
        "optional": true,
        "text": "Like the INFO HAZARD cube. An optional reveal that they are mass-produced."
+      },
+      {
+       "id": "mine-horses",
+       "name": "Four saddled horses",
+       "qty": 4,
+       "text": "Tied near the mine mouth, one per miner, each with an SCM company brand. Usable as escape mounts; one can finally be Bram's."
       }
      ]
     }
